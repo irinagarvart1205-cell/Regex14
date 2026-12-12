@@ -38,37 +38,37 @@ namespace Regex_Гарварт.Windows
                 BthAdd.Content = "Изменить";
             }
         }
-        private void AddPassport(object, RoutedEventArgs e)
+        private void AddPassport(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrEmpty(Name.Text) || !Classes.Common.CheckRegex.Match("^[а-яА-я]*$", Name.Text))
+            if (string.IsNullOrEmpty(Name.Text) || !Classes.Common.CheckRegex.Match("^[А-Яа-яЁё]*$", Name.Text))
             {
                 MessageBox.Show("Не правильно указно имя пользователя");
                 return;
             }
-            if (string.IsNullOrEmpty(FirstName.Text) || !Classes.Common.CheckRegex.Match("^[а-яА-я]*$", FirstName.Text))
+            if (string.IsNullOrEmpty(FirstName.Text) || !Classes.Common.CheckRegex.Match("^[А-Яа-яЁё]*$", FirstName.Text))
             {
                 MessageBox.Show("Не правильно указно фамилия пользователя");
                 return;
             }
-            if (string.IsNullOrEmpty(LastName.Text) || !Classes.Common.CheckRegex.Match("[а-яА-я]*$", LastName.Text))
+            if (string.IsNullOrEmpty(LastName.Text) || !Classes.Common.CheckRegex.Match("^[А-Яа-яЁё]*$", LastName.Text))
             {
                 MessageBox.Show("Не правильно указно отчетство пользователя");
                 return;
             }
-            if(EditPassports = null)
+            if(EditPassports == null)
             {
                 EditPassports = new Classes.Passport();
                 MainWindow.init.Passports.Add(EditPassports);
             }
-            Name.Text = EditPassports.Name;
-            FirstName.Text = EditPassports.FirstName;
-            LastName.Text = EditPassports.LastName;
-            Issued.Text = EditPassports.Issued;
-            DateOfIssued.Text = EditPassports.DateOfIssued;
-            DepartmentCode.Text = EditPassports.DepartmentCode;
-            SeriesAndNumber.Text = EditPassports.SeriesAndNumber;
-            DateOfBirth.Text = EditPassports.DateOfBirth;
-            PlaceOfBirth.Text = EditPassports.PlaceOfBirth;
+            EditPassports.Name = Name.Text;
+            EditPassports.FirstName = FirstName.Text;
+            EditPassports.LastName = LastName.Text;
+            EditPassports.Issued = Issued.Text;
+            EditPassports.DateOfIssued = DateOfIssued.Text;
+            EditPassports.DepartmentCode = DepartmentCode.Text;
+            EditPassports.SeriesAndNumber = SeriesAndNumber.Text;
+            EditPassports.DateOfBirth = DateOfBirth.Text;
+            EditPassports.PlaceOfBirth = PlaceOfBirth.Text;
             MainWindow.init.LoadPassport();
             this.Close();
         }
